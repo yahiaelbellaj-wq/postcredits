@@ -37,7 +37,7 @@ button{font-size:15px;font-weight:700;padding:14px 16px;border-radius:8px;border
     <div class="row"><input id="pin" inputmode="numeric" maxlength="6" placeholder="PIN"><button id="go">Start</button></div>
   </div>
   <div id="app" style="display:none">
-    <h1>scan tickets.</h1>
+    <h1>guest check-in.</h1>
     <div id="count">…</div>
     <div id="reader"></div>
     <div id="result"></div>
@@ -55,7 +55,7 @@ async function call(params) {
   const r = await fetch(API, { method: 'POST', body: new URLSearchParams(Object.assign({ form: 'checkin', pin: PIN }, params)) });
   return r.json();
 }
-async function stats() { try { const r = await call({ action: 'stats' }); if (r.ok) $('count').textContent = r.inside + ' in · ' + r.total + ' tickets'; } catch (e) {} }
+async function stats() { try { const r = await call({ action: 'stats' }); if (r.ok) $('count').textContent = r.inside + ' in · ' + r.total + ' guests'; } catch (e) {} }
 function show(cls, big, name, sub) {
   const el = $('result'); el.className = cls; el.style.display = 'block';
   el.innerHTML = '<div class="big">' + big + '</div>' + (name ? '<div class="name">' + name + '</div>' : '') + (sub ? '<div class="sub">' + sub + '</div>' : '');
@@ -70,10 +70,10 @@ async function check(code) {
     const r = await call({ code });
     if (!r.ok && r.error === 'pin') { show('bad', 'Wrong PIN', '', ''); try { localStorage.removeItem('pc_door_pin'); } catch (e) {} setTimeout(() => location.reload(), 1500); return; }
     if (r.status === 'ok') show('ok', '✓ Welcome', r.name, (r.guest ? 'Guest · ' : '') + (r.menu || ''));
-    else if (r.status === 'dup') show('dup', 'Already in · ' + r.at, r.name, 'Same ticket scanned twice');
+    else if (r.status === 'dup') show('dup', 'Already in · ' + r.at, r.name, 'Same guest scanned twice');
     else if (r.status === 'unpaid') show('bad', 'Not paid', r.name, 'Check on the list');
     else if (r.status === 'cancelled') show('bad', 'Cancelled', r.name, '');
-    else show('bad', 'Unknown ticket', '', code);
+    else show('bad', 'Not on the list', '', code);
     stats();
   } catch (e) { show('bad', 'No connection', '', 'Use the printed list'); }
   finally { busy = false; }
