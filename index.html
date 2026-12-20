@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Post Credits · A film club in Dubai</title>
-<meta name="description" content="Post Credits is a film club in Dubai. One film, one real conversation, and the people you came to meet. Join the waitlist for Screening No. 001.">
+<meta name="description" content="Post Credits is a film club in Dubai. One film, one real conversation, and the people you came to meet. Vote for the film of Screening No. 002. Date to be announced.">
 <meta property="og:title" content="Post Credits · A film club in Dubai">
-<meta property="og:description" content="The best scene starts after the credits. Join the waitlist for Screening No. 001.">
+<meta property="og:description" content="Four films, one vote. Choose what we watch at Screening No. 002.">
 <meta property="og:image" content="https://postcreditsdxb.com/og-image.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://postcreditsdxb.com/">
@@ -263,7 +263,8 @@ body.fx input, body.fx textarea, body.fx select{cursor:text}
   .ritual,.grid,.films{grid-template-columns:1fr}
   .posters{grid-template-columns:1fr 1fr}
   .arab{grid-template-columns:1fr}.arab img{width:100%;height:auto;aspect-ratio:2.39/1}
-  .ticket{grid-template-columns:1fr;transform:none}
+  .ticket{grid-template-columns:minmax(0,1fr);transform:none}
+  .ticket .facts div{flex-wrap:wrap;gap:4px 16px}
   .ticket .main{border-right:none;border-bottom:3px dashed rgba(20,18,16,.35);padding:26px 22px}
   .ticket:before,.ticket:after{display:none}
   .ticket .stub{flex-direction:row;padding:20px 22px}
@@ -278,6 +279,56 @@ body.fx input, body.fx textarea, body.fx select{cursor:text}
   .hero .bar .hide-sm{display:none}
   .strip figure,.strip img{width:260px}.strip img{height:109px}
 }
+
+/* ---------- Vote Cycle 02 ---------- */
+.hero .cta .tba{margin-top:22px;font-size:15px;color:rgba(234,228,216,.75)}
+#vf{border:none;padding:0;background:none}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
+.pick{display:block;cursor:pointer;position:relative}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick>span{display:block}
+.pick .ps{position:relative;overflow:hidden;background:#000;outline:3px solid transparent;outline-offset:5px;transition:outline-color .25s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.pick .ps img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+.pick:hover .ps img{transform:scale(1.04)}
+.pick .city{color:var(--red);font-size:34px;margin-top:20px}
+.pick .ft{font-size:22px;line-height:1.15;margin-top:8px}
+.pick .fy{font-size:13px;opacity:.75;margin-top:6px}
+.picks.has .pick:not(.sel) .ps img{filter:grayscale(1) brightness(.5)}
+.pick.sel .ps{outline-color:var(--red);transform:rotate(-1.5deg)}
+.pick input:focus-visible+.ps{outline-color:var(--paper)}
+.stamp{position:absolute;left:50%;top:50%;font-size:clamp(30px,3.6vw,46px);white-space:nowrap;color:var(--paper);background:var(--red);padding:12px 16px 10px;transform:translate(-50%,-50%) rotate(-12deg) scale(1.9);opacity:0}
+.pick.sel .stamp{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1);transition:transform .28s cubic-bezier(.5,0,.3,1.4),opacity .12s}
+.ballot{scroll-margin-bottom:76px;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
+.ballot.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.ballot>div{overflow:hidden;min-height:0}
+.ballot-in{background:var(--paper);color:var(--ink);padding:26px 28px 28px;margin:36px 6px 8px 0}
+.ballot .bt{font-size:28px;line-height:1.15}.ballot .bt em{color:var(--red)}
+.brow{display:grid;grid-template-columns:1fr 1.4fr auto;gap:14px;margin-top:18px;align-items:stretch}
+.ballot .note.bad{color:var(--red);font-weight:700}
+.voted{display:none;text-align:center;padding:64px 0 24px;outline:none}
+.voted .it{font-size:clamp(48px,8vw,92px);color:var(--red)}
+.voted .type{font-size:19px;margin:22px auto 30px;max-width:560px}
+.again{background:none;border:none;border-bottom:1px solid currentColor;color:inherit;font:inherit;font-size:15px;padding:4px 0;margin:18px 0 0 22px;cursor:pointer}
+.vdone #vf{display:none}.vdone .voted{display:block}
+@media (max-width:820px){
+  .picks{grid-template-columns:1fr 1fr;gap:30px 18px}
+  .pick .city{font-size:27px;margin-top:16px}.pick .ft{font-size:19px}
+  .brow{grid-template-columns:1fr}.ballot-in{padding:22px 18px 24px}
+  .again{display:block;margin:22px auto 0}
+  .sound{display:none}
+  .ticket .stub .barcode{display:none}
+}
+
+/* Screening No. 001 */
+.night{padding-bottom:110px}
+.night .label{color:var(--red)}
+.gallery{columns:3 260px;column-gap:16px;margin-top:52px}
+.gallery .ph{break-inside:avoid;margin:0 0 16px;overflow:hidden;background:#000;position:relative}
+.gallery .ph[data-reveal]{transition-delay:var(--d,0ms)}
+.gallery img{display:block;width:100%;height:auto;filter:sepia(.14) contrast(1.05) saturate(.92);transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .6s}
+.gallery .ph.in img{transform:scale(1)}
+.gallery .ph:hover img{filter:none;transform:scale(1.035)}
+@media (max-width:620px){.gallery{columns:2;column-gap:10px}.gallery .ph{margin-bottom:10px}}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -290,6 +341,7 @@ fbq('init','2127868997936486');fbq('track','PageView');
 <div class="burn" id="burn"></div>
 <button class="sound" id="sound" aria-pressed="false"><i><b></b><b></b><b></b></i><span>Projector sound: off</span></button>
 
+<script>if (location.hash === '#vote') document.documentElement.classList.add('static');</script>
 <!-- Décompte de projection -->
 <div id="leader" aria-hidden="true">
   <div class="ring"><div class="cross"></div><div class="sweep"></div><div class="num"><span>3</span><span>2</span><span>1</span></div></div>
@@ -300,7 +352,7 @@ fbq('init','2127868997936486');fbq('track','PageView');
 <header class="hero">
   <div class="bar micro"><span>Post Credits</span><span class="hide-sm">A film club — Dubai</span><span>Est. yesterday</span></div>
   <div class="scope grain" id="scope" data-cursor="Light">
-    <img src="images/paradiso-2.jpg" alt="Toto in the projection booth, Cinema Paradiso (1988)">
+    <img src="images/no001/5534.jpg" alt="Screening No. 001: Cinema Paradiso on the big screen" style="object-position:center 60%">
     <div class="flicker"></div>
     <div class="spot" id="spot"></div>
     <div class="title"><div class="logo it">post credits</div><div class="logo-ar ruqaa">بعد الشارة</div></div>
@@ -308,15 +360,89 @@ fbq('init','2127868997936486');fbq('track','PageView');
   </div>
   <div class="cta">
     <p class="serif">A film club in Dubai. One film, one real conversation, and the people you came to meet.</p>
-    <a class="btn light" href="#waitlist">Join the waitlist for Screening No. 001</a>
+    <a class="btn light" href="#vote">Vote for the next film</a>
+    <div class="type tba">Screening No. 002 · date to be announced</div>
   </div>
 </header>
 
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true"><div class="track">
-  <span>The shortlist</span><span class="dot">✦</span><span>Cycle No. 01 · La Dolce Vita</span><span class="dot">✦</span><span>Cinema Paradiso</span><span class="dot">✦</span><span>La Grande Bellezza</span><span class="dot">✦</span><span>La Dolce Vita</span><span class="dot">✦</span><span>The Talented Mr. Ripley</span><span class="dot">✦</span><span>Caramel</span><span class="dot">✦</span><span>Film · Talk · After</span><span class="dot">✦</span>
-  <span>The shortlist</span><span class="dot">✦</span><span>Cycle No. 01 · La Dolce Vita</span><span class="dot">✦</span><span>Cinema Paradiso</span><span class="dot">✦</span><span>La Grande Bellezza</span><span class="dot">✦</span><span>La Dolce Vita</span><span class="dot">✦</span><span>The Talented Mr. Ripley</span><span class="dot">✦</span><span>Caramel</span><span class="dot">✦</span><span>Film · Talk · After</span><span class="dot">✦</span>
+  <span>Screening No. 001</span><span class="dot">✦</span><span>26.11.26</span><span class="dot">✦</span><span>Cinema Paradiso</span><span class="dot">✦</span><span>Thank you for staying</span><span class="dot">✦</span><span>Next · Screening No. 002</span><span class="dot">✦</span><span>Date to be announced</span><span class="dot">✦</span><span>Four films, one vote</span><span class="dot">✦</span><span>Film · Talk · After</span><span class="dot">✦</span>
+  <span>Screening No. 001</span><span class="dot">✦</span><span>26.11.26</span><span class="dot">✦</span><span>Cinema Paradiso</span><span class="dot">✦</span><span>Thank you for staying</span><span class="dot">✦</span><span>Next · Screening No. 002</span><span class="dot">✦</span><span>Date to be announced</span><span class="dot">✦</span><span>Four films, one vote</span><span class="dot">✦</span><span>Film · Talk · After</span><span class="dot">✦</span>
 </div></div>
+
+<!-- VOTE CYCLE 02 + TICKET -->
+<section class="dark" id="vote" data-reel>
+  <div class="beam"></div>
+  <div class="wrap" style="position:relative">
+    <div class="micro label" data-reveal>Cycle 02 · Loneliness in a big city</div>
+    <h2 class="it words">four films. you choose.</h2>
+    <p class="lead" data-reveal>Tap the one you want to see at Screening No. 002. The date is still to be announced.</p>
+    <form id="vf" novalidate>
+      <input type="hidden" name="form" value="vote">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="picks" role="radiogroup" aria-label="Choose a film">
+        <label class="pick" data-reveal data-cursor="Vote"><input type="radio" name="film" value="Lost in Translation">
+          <span class="ps"><img src="images/c02/lost-in-translation.jpg" width="600" height="900" alt="Lost in Translation, film poster"><b class="stamp cond" aria-hidden="true">My vote</b></span>
+          <span class="cond city">Tokyo</span><span class="serif ft">Lost in Translation</span><span class="type fy">Sofia Coppola · 2003</span></label>
+        <label class="pick" data-reveal data-cursor="Vote"><input type="radio" name="film" value="In the Mood for Love">
+          <span class="ps"><img src="images/c02/in-the-mood-for-love.jpg" width="600" height="900" alt="In the Mood for Love, film poster"><b class="stamp cond" aria-hidden="true">My vote</b></span>
+          <span class="cond city">Hong Kong</span><span class="serif ft">In the Mood for Love</span><span class="type fy">Wong Kar-wai · 2000</span></label>
+        <label class="pick" data-reveal data-cursor="Vote"><input type="radio" name="film" value="Her">
+          <span class="ps"><img src="images/c02/her.jpg" width="600" height="900" alt="Her, film poster"><b class="stamp cond" aria-hidden="true">My vote</b></span>
+          <span class="cond city">Los Angeles</span><span class="serif ft">Her</span><span class="type fy">Spike Jonze · 2013</span></label>
+        <label class="pick" data-reveal data-cursor="Vote"><input type="radio" name="film" value="Paris, Texas">
+          <span class="ps"><img src="images/c02/paris-texas.jpg" width="600" height="900" alt="Paris, Texas, film poster"><b class="stamp cond" aria-hidden="true">My vote</b></span>
+          <span class="cond city">Houston</span><span class="serif ft">Paris, Texas</span><span class="type fy">Wim Wenders · 1984</span></label>
+      </div>
+      <div class="ballot" id="ballot"><div><div class="ballot-in">
+        <div class="serif bt">Your vote: <em id="bfilm"></em></div>
+        <div class="brow">
+          <input type="text" name="first_name" id="vfirst" placeholder="First name" aria-label="First name" autocomplete="given-name">
+          <input type="email" name="email" id="vemail" placeholder="Email" aria-label="Email" autocomplete="email">
+          <button class="btn" type="submit" id="vbtn">Send my vote</button>
+        </div>
+        <p class="note" id="vnote" aria-live="polite">One vote per person. We only use your email to count it and to tell you the date.</p>
+      </div></div></div>
+    </form>
+    <div class="voted" id="voted" tabindex="-1">
+      <div class="it">your vote is in.</div>
+      <p class="type">You picked <span id="vfilm"></span>. We'll tell you the film and the date first.</p>
+      <p><a class="btn light" href="#waitlist">Join the list for No. 002</a> <button type="button" class="again" id="again">Change my vote</button></p>
+    </div>
+
+    <div class="ticketwrap">
+      <div class="ticket" id="ticket" data-reveal>
+        <div class="main">
+          <div class="micro red">Screening No. 002</div>
+          <h3 class="it" style="margin-top:12px">the next night.</h3>
+          <p style="margin-top:14px;max-width:440px">One film, voted by the club. Join the list and you hear first when spots open.</p>
+          <div class="facts">
+            <div><span class="k">Film</span><span class="v">One of four, you vote</span></div>
+            <div><span class="k">Venue</span><span class="v">Secret until 48h before</span></div>
+            <div><span class="k">Date</span><span class="v">To be announced</span></div>
+            <div><span class="k">Spots</span><span class="v">Limited · confirmed by email</span></div>
+          </div>
+        </div>
+        <div class="tear">✂ tear here</div>
+        <div class="stub" id="stub" data-cursor="Tear">
+          <div class="micro">Screening</div>
+          <div class="cond">002</div>
+          <div class="barcode"></div>
+          <div class="micro" style="font-size:10px">Post Credits · Dubai</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="micro label" style="max-width:880px;margin:80px auto 0" data-reveal>The countdown · Screening No. 002</div>
+    <div class="countdown" data-reveal>
+      <div class="step"><div class="when">26 Nov</div><div class="what">Screening No. 001. Thank you for staying.</div></div>
+      <div class="step"><div class="when">Now</div><div class="what">Vote for the film of Screening No. 002.</div></div>
+      <div class="step"><div class="when">Soon</div><div class="what">The film and the date are announced. The list hears first.</div></div>
+      <div class="step"><div class="when">48h before</div><div class="what">The venue is revealed to everyone confirmed.</div></div>
+    </div>
+  </div>
+</section>
 
 <!-- L'IDÉE -->
 <section data-reel>
@@ -326,76 +452,54 @@ fbq('init','2127868997936486');fbq('track','PageView');
     <p class="lead" data-reveal>In most cinemas, the lights come up and everyone leaves. We think that's where the best part begins. Post Credits is a moment built around a film and the people watching it: a classic on a big screen, then a real conversation, then the night that follows. A place to discover films, to share the ones that shaped you, and to meet people who care about them as much as you do.</p>
   </div>
   <div class="strip" aria-hidden="true"><div class="reel">
-    <figure><img src="images/paradiso-3.jpg" alt=""><figcaption>Cinema Paradiso, 1988</figcaption></figure>
-    <figure><img src="images/dolcevita-2.jpg" alt=""><figcaption>La Dolce Vita, 1960</figcaption></figure>
-    <figure><img src="images/bellezza-4.jpg" alt=""><figcaption>La Grande Bellezza, 2013</figcaption></figure>
-    <figure><img src="images/caramel-4.jpg" alt=""><figcaption>Caramel, 2007</figcaption></figure>
-    <figure><img src="images/ripley-3.jpg" alt=""><figcaption>The Talented Mr. Ripley, 1999</figcaption></figure>
-    <figure><img src="images/dolcevita-5.jpg" alt=""><figcaption>La Dolce Vita, 1960</figcaption></figure>
-    <figure><img src="images/paradiso-3.jpg" alt=""><figcaption>Cinema Paradiso, 1988</figcaption></figure>
-    <figure><img src="images/dolcevita-2.jpg" alt=""><figcaption>La Dolce Vita, 1960</figcaption></figure>
-    <figure><img src="images/bellezza-4.jpg" alt=""><figcaption>La Grande Bellezza, 2013</figcaption></figure>
-    <figure><img src="images/caramel-4.jpg" alt=""><figcaption>Caramel, 2007</figcaption></figure>
-    <figure><img src="images/ripley-3.jpg" alt=""><figcaption>The Talented Mr. Ripley, 1999</figcaption></figure>
-    <figure><img src="images/dolcevita-5.jpg" alt=""><figcaption>La Dolce Vita, 1960</figcaption></figure>
+    <figure><img src="images/no001/5415.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5466.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5488.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5513.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5519.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5536.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5541.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5562.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5422.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5429.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5415.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5466.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5488.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5513.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5519.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5536.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5541.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5562.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5422.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
+    <figure><img src="images/no001/5429.jpg" alt="" loading="lazy"><figcaption>No. 001 · 26.11.26</figcaption></figure>
   </div></div>
   <div class="wrap">
     <div class="ritual" data-reveal>
-      <div><div class="frame grain"><img src="images/paradiso-3.jpg" alt="Alfredo at the projector, Cinema Paradiso"><div class="cond">Film</div></div><p>One film a night. The classics you've heard of and never seen on a big screen, and you vote for which one.</p></div>
-      <div><div class="frame grain"><img src="images/dolcevita-4.jpg" alt="Mastroianni at the table, La Dolce Vita"><div class="cond">Talk</div></div><p>Nobody leaves when the credits roll. Small tables, one question, no lecture. Bring an opinion, leave with a new one.</p></div>
-      <div><div class="frame grain"><img src="images/bellezza-6.jpg" alt="Jep at the party, La Grande Bellezza"><div class="cond">After</div></div><p>The bar, the people, the argument you didn't finish. Everyone brings the films that speak to them.</p></div>
+      <div><div class="frame grain"><img src="images/no001/5491.jpg" alt="Guests watching Cinema Paradiso at Screening No. 001" loading="lazy"><div class="cond">Film</div></div><p>One film a night. The classics you've heard of and never seen on a big screen, and you vote for which one.</p></div>
+      <div><div class="frame grain"><img src="images/no001/5494.jpg" alt="The talk after the film at Screening No. 001" style="object-position:center 28%" loading="lazy"><div class="cond">Talk</div></div><p>Nobody leaves when the credits roll. Small tables, one question, no lecture. Bring an opinion, leave with a new one.</p></div>
+      <div><div class="frame grain"><img src="images/no001/5565.jpg" alt="Guests talking after Screening No. 001" style="object-position:center 40%" loading="lazy"><div class="cond">After</div></div><p>The bar, the people, the argument you didn't finish. Everyone brings the films that speak to them.</p></div>
     </div>
   </div>
 </section>
 
-<!-- PROGRAMME DU CYCLE + TICKET -->
-<section class="dark" data-reel>
-  <div class="beam"></div>
-  <div class="wrap" style="position:relative">
-    <div class="micro label" data-reveal>The shortlist · November <span class="reelnum">Reel 2</span></div>
-    <h2 class="it words">cycle no. 01 — la dolce vita.</h2>
-    <p class="lead" data-reveal>Italy, beauty and the ache of looking back. Four films on the shortlist, and you picked Cinema Paradiso to open Screening No. 001. Plus one Arab film for the cycle.</p>
-    <div class="posters">
-      <a class="poster" href="films/cinema-paradiso.html" data-reveal data-cursor="Play"><div class="glare"></div><img src="images/paradiso-2.jpg" alt="Cinema Paradiso" style="object-position:62% center"><div class="meta"><div class="micro wk">Shortlist · 01</div><div class="t it">Cinema Paradiso</div><div class="y">Giuseppe Tornatore · 1988</div></div></a>
-      <a class="poster" href="films/la-grande-bellezza.html" data-reveal data-cursor="Play"><div class="glare"></div><img src="images/bellezza-5.jpg" alt="La Grande Bellezza" style="object-position:72% center"><div class="meta"><div class="micro wk">Shortlist · 02</div><div class="t it">La Grande Bellezza</div><div class="y">Paolo Sorrentino · 2013</div></div></a>
-      <a class="poster" href="films/la-dolce-vita.html" data-reveal data-cursor="Play"><div class="glare"></div><img src="images/dolcevita-1.jpg" alt="La Dolce Vita" style="object-position:60% center;filter:grayscale(1) contrast(1.1)"><div class="meta"><div class="micro wk">Shortlist · 03</div><div class="t it">La Dolce Vita</div><div class="y">Federico Fellini · 1960</div></div></a>
-      <a class="poster" href="films/the-talented-mr-ripley.html" data-reveal data-cursor="Play"><div class="glare"></div><img src="images/ripley-2.jpg" alt="The Talented Mr. Ripley" style="object-position:30% center"><div class="meta"><div class="micro wk">Shortlist · 04</div><div class="t it">The Talented Mr. Ripley</div><div class="y">Anthony Minghella · 1999</div></div></a>
-    </div>
-    <a class="arab" href="films/caramel.html" data-reveal data-cursor="Play">
-      <img src="images/caramel-2.jpg" alt="Caramel, Nadine Labaki">
-      <div><div class="micro red">The Arab film of the cycle</div><div class="it" style="font-size:34px;margin-top:8px">Caramel <span class="ruqaa" style="font-style:normal;font-weight:400">سكر بنات</span></div><div class="type" style="opacity:.8;margin-top:6px">Nadine Labaki · 2007 · Beirut, a hair salon, five women.</div></div>
-    </a>
-
-    <div class="ticketwrap">
-      <div class="ticket" id="ticket" data-reveal>
-        <div class="main">
-          <div class="micro red">Screening No. 001</div>
-          <h3 class="it" style="margin-top:12px">the first night.</h3>
-          <p style="margin-top:14px;max-width:440px">A small room and a long table. Join the list and we send you everything you need to confirm your spot.</p>
-          <div class="facts">
-            <div><span class="k">Film</span><span class="v">Cinema Paradiso, voted by you</span></div>
-            <div><span class="k">Venue</span><span class="v">Secret until 72h before</span></div>
-            <div><span class="k">The night</span><span class="v">The film, then dinner together</span></div>
-            <div><span class="k">Date</span><span class="v">Thursday 26 Nov · doors 20:00</span></div>
-            <div><span class="k">Spots</span><span class="v">Limited · confirmed by email</span></div>
-          </div>
-        </div>
-        <div class="tear">✂ tear here</div>
-        <div class="stub" id="stub" data-cursor="Tear">
-          <div class="micro">Seats</div>
-          <div class="cond">50</div>
-          <div class="barcode"></div>
-          <div class="micro" style="font-size:10px">No. 001 / 050</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="micro label" style="max-width:880px;margin:80px auto 0" data-reveal>The countdown · Screening No. 001</div>
-    <div class="countdown" data-reveal>
-      <div class="step"><div class="when">Sun 8 Nov</div><div class="what">Cinema Paradiso wins the vote.</div></div>
-      <div class="step"><div class="when">Now</div><div class="what">Join the list, then confirm your spot from the email we send you.</div></div>
-      <div class="step"><div class="when">Thu 26 Nov</div><div class="what">Screening No. 001, doors 20:00.</div></div>
-      <div class="step"><div class="when">72h before</div><div class="what">The venue is revealed to everyone confirmed.</div></div>
+<!-- SCREENING NO. 001 -->
+<section class="night" data-reel>
+  <div class="wrap">
+    <div class="micro label" data-reveal>Screening No. 001 · 26 November 2026 <span class="reelnum">Reel 2</span></div>
+    <h2 class="it words">the first night.</h2>
+    <p class="lead" data-reveal>Cinema Paradiso on a big screen, and a conversation that went on long after the credits.</p>
+    <div class="gallery">
+      <figure class="ph" data-reveal style="--d:0ms"><img src="images/no001/5446.jpg" alt="Screening No. 001" loading="lazy"></figure>
+      <figure class="ph" data-reveal style="--d:120ms"><img src="images/no001/5409.jpg" alt="Screening No. 001" loading="lazy"></figure>
+      <figure class="ph" data-reveal style="--d:240ms"><img src="images/no001/5482.jpg" alt="Screening No. 001" loading="lazy"></figure>
+      <figure class="ph" data-reveal style="--d:0ms"><img src="images/no001/5401.jpg" alt="Screening No. 001" loading="lazy"></figure>
+      <figure class="ph" data-reveal style="--d:120ms"><img src="images/no001/5568.jpg" alt="Screening No. 001" loading="lazy"></figure>
+      <figure class="ph" data-reveal style="--d:240ms"><img src="images/no001/5575.jpg" alt="Screening No. 001" loading="lazy"></figure>
+      <figure class="ph" data-reveal style="--d:0ms"><img src="images/no001/5543.jpg" alt="Screening No. 001" loading="lazy"></figure>
+      <figure class="ph" data-reveal style="--d:120ms"><img src="images/no001/5588.jpg" alt="Screening No. 001" loading="lazy"></figure>
+      <figure class="ph" data-reveal style="--d:240ms"><img src="images/no001/5403.jpg" alt="Screening No. 001" loading="lazy"></figure>
+      <figure class="ph" data-reveal style="--d:0ms"><img src="images/no001/5477.jpg" alt="Screening No. 001" loading="lazy"></figure>
+      <figure class="ph" data-reveal style="--d:120ms"><img src="images/no001/5592.jpg" alt="Screening No. 001" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -432,13 +536,6 @@ fbq('init','2127868997936486');fbq('track','PageView');
       <div class="step">
         <div class="step-h"><span class="serif">Your cinema</span><span class="micro" style="color:var(--grey)">2 / 3</span></div>
         <div class="grid">
-          <div class="field full"><label>Your pick from the shortlist <span class="opt">optional · helps us choose the next screenings</span></label>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="vote" value="Cinema Paradiso"><span>Cinema Paradiso</span></label>
-              <label class="chip"><input type="radio" name="vote" value="La Grande Bellezza"><span>La Grande Bellezza</span></label>
-              <label class="chip"><input type="radio" name="vote" value="La Dolce Vita"><span>La Dolce Vita</span></label>
-              <label class="chip"><input type="radio" name="vote" value="The Talented Mr. Ripley"><span>The Talented Mr. Ripley</span></label>
-            </div></div>
           <div class="field full"><label>The films you love <span class="opt">optional, pick any</span></label>
             <div class="chips">
               <label class="chip"><input type="checkbox" name="genres" value="Classics"><span>Classics</span></label>
@@ -454,26 +551,26 @@ fbq('init','2127868997936486');fbq('track','PageView');
             </div></div>
           <div class="field full"><label>Your 3 favourite films <span class="opt">optional</span></label>
             <div class="films"><input type="text" name="film_1" placeholder="1."><input type="text" name="film_2" placeholder="2."><input type="text" name="film_3" placeholder="3."></div></div>
-          <div class="field full"><label for="expect">What do you expect from this first screening? <span class="opt">optional, one or two lines</span></label>
+          <div class="field full"><label for="expect">What do you expect from a Post Credits night? <span class="opt">optional, one or two lines</span></label>
             <textarea id="expect" name="expectations" rows="2"></textarea></div>
           <div class="field full"><label for="dream">Describe your dream cinema night <span class="opt">optional</span></label>
-            <textarea id="dream" name="dream_experience" rows="2" placeholder="A rooftop, a classic, a debate until 2am..."></textarea></div>
+            <textarea id="dream" name="dream_experience" rows="2" placeholder="A big screen, a classic, a debate until 2am..."></textarea></div>
         </div>
       </div>
 
       <div class="step">
         <div class="step-h"><span class="serif">The night</span><span class="micro" style="color:var(--grey)">3 / 3</span></div>
         <div class="facts" style="margin-top:8px">
-          <div><span class="k">Film</span><span class="v">Cinema Paradiso, voted by the club</span></div>
-          <div><span class="k">Date</span><span class="v">Thursday 26 November · doors 20:00</span></div>
-          <div><span class="k">The night</span><span class="v">Popcorn + a drink during the film, then dinner</span></div>
-          <div><span class="k">Venue</span><span class="v">Secret until 72 hours before</span></div>
+          <div><span class="k">Screening</span><span class="v">No. 002 · Cycle 02</span></div>
+          <div><span class="k">Film</span><span class="v">One of four, voted by the club</span></div>
+          <div><span class="k">Date</span><span class="v">To be announced</span></div>
+          <div><span class="k">Venue</span><span class="v">Secret until 48 hours before</span></div>
         </div>
-        <p class="note">Right after you join, you get an email to confirm your spot.</p>
+        <p class="note">We write to you first when the date is announced and spots open.</p>
       </div>
 
       <div class="submit">
-        <p class="type" style="font-size:14px">Limited spots · confirm by email</p>
+        <p class="type" style="font-size:14px">Limited spots · first come, first told</p>
         <button class="btn" type="submit" id="submitbtn">Join the list</button>
       </div>
       <p class="note" style="margin-top:16px">We only use your details to contact you about Post Credits. Never shared, never sold.</p>
@@ -482,8 +579,8 @@ fbq('init','2127868997936486');fbq('track','PageView');
     <div class="thanks">
       <div class="it" id="thx-title">you're on the list.</div>
       <p class="type" id="thx-pos" style="font-size:20px;margin-top:18px"></p>
-      <p class="lead" style="margin:22px auto 0">Cinema Paradiso, Thursday 26 November, doors 20:00. Confirm your spot now (the link is in your inbox too). The venue comes 72 hours before.</p>
-      <p style="margin-top:26px"><a class="btn" id="thx-book" href="https://postcreditsdxb.com/book?src=signup-page">Confirm your spot</a></p>
+      <p class="lead" style="margin:22px auto 0">You hear first when the date of Screening No. 002 is announced and spots open. The venue comes 48 hours before.</p>
+      <p style="margin-top:26px;display:none"><a class="btn" id="thx-book" href="https://postcreditsdxb.com/book?src=signup-page">Confirm your spot</a></p>
       <p class="ruqaa" style="font-size:44px;margin-top:24px">بعد الشارة</p>
     </div>
     </div>
@@ -498,7 +595,8 @@ fbq('init','2127868997936486');fbq('track','PageView');
   <div class="r">Featuring</div><div class="n">One film a night</div>
   <div class="r">Followed by</div><div class="n">One real conversation</div>
   <div class="r">And introducing</div><div class="n" style="color:var(--red)">The after</div>
-  <div class="r">Programme</div><div class="n">Cinema Paradiso · La Grande Bellezza · La Dolce Vita · The Talented Mr. Ripley · Caramel</div>
+  <div class="r">Programme</div><div class="n">No. 001 · Cinema Paradiso · 26.11.26</div>
+  <div class="r">Coming next</div><div class="n">Screening No. 002 · Date to be announced</div>
   <div class="r">Language</div><div class="n">English · العربية</div>
   <div class="r">Est.</div><div class="n">Yesterday</div>
   <div class="r">No phones were harmed during the screening</div>
@@ -638,11 +736,57 @@ form.addEventListener('submit', async function (e) {
     if (res.duplicate) pos.textContent = 'You were already on the list. ' + pos.textContent;
   }
   // Pixel Meta : une inscription = un Lead (pas pour un doublon). Aucune donnée personnelle envoyée.
-  if (window.fbq && !(res && res.duplicate)) fbq('track', 'Lead', { content_name: 'Screening No. 001 waitlist' });
+  if (window.fbq && !(res && res.duplicate)) fbq('track', 'Lead', { content_name: 'Screening No. 002 waitlist' });
   clap.classList.add('open');
   setTimeout(() => { clap.classList.remove('open'); clapSound(); }, 380);
   setTimeout(() => { document.getElementById('formbox').classList.add('sent'); document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' }); }, 750);
 });
+/* 11. Vote Cycle 02 : on choisit une affiche, le bulletin s'ouvre, un vote par email (onglet « Votes Cycle 02 » de la Sheet) */
+(() => {
+  const sec = document.getElementById('vote'), vf = document.getElementById('vf'), picks = vf.querySelector('.picks'), note = document.getElementById('vnote'), btn = document.getElementById('vbtn');
+  const NOTE = note.textContent;
+  // Arrivée par /vote : on descend droit au vote, même si les images du haut chargent encore
+  if (location.hash === '#vote') { const jump = () => scrollTo({ top: sec.getBoundingClientRect().top + scrollY, behavior: 'instant' }); jump(); addEventListener('load', () => setTimeout(() => { if (scrollY < 80 || Math.abs(sec.getBoundingClientRect().top) < 400) jump(); }, 60), { once: true }); }
+  const say = (m, bad) => { note.textContent = m; note.classList.toggle('bad', !!bad); };
+  const pick = () => {
+    const c = vf.querySelector('input[name=film]:checked'); if (!c) return;
+    picks.classList.add('has');
+    vf.querySelectorAll('.pick').forEach(l => l.classList.toggle('sel', l.contains(c)));
+    document.getElementById('bfilm').textContent = c.value;
+    say(NOTE);
+    document.getElementById('ballot').classList.add('open');
+  };
+  vf.addEventListener('change', e => {
+    if (e.target.name !== 'film') return;
+    pick(); clapSound();
+    setTimeout(() => document.getElementById('ballot').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }), 520);
+  });
+  const done = film => { document.getElementById('vfilm').textContent = film; sec.classList.add('vdone'); };
+  try { const old = localStorage.getItem('pc_vote_c02'); if (old) done(old); } catch (err) {}
+  document.getElementById('again').addEventListener('click', () => { sec.classList.remove('vdone'); btn.disabled = false; btn.textContent = 'Send my vote'; });
+  vf.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    const c = vf.querySelector('input[name=film]:checked'), fn = document.getElementById('vfirst'), em = document.getElementById('vemail');
+    if (!c) return;
+    if (!fn.value.trim()) { say('Add your first name to vote.', true); fn.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { say('Check your email address.', true); em.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Sending…'; say(NOTE);
+    const body = new URLSearchParams(new FormData(vf));
+    try { const utm = sessionStorage.getItem('pc_utm'); if (utm) body.set('source', utm); } catch (err) {}
+    try {
+      const j = await (await fetch(WAITLIST_URL, { method: 'POST', body })).json();
+      if (!j.ok || !j.vote) throw new Error(j.error || 'error');
+      try { localStorage.setItem('pc_vote_c02', c.value); } catch (err) {}
+      if (window.fbq) fbq('trackCustom', 'FilmVote');
+      done(c.value);
+      const v = document.getElementById('voted'); v.focus({ preventScroll: true }); v.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    } catch (err) {
+      btn.disabled = false; btn.textContent = 'Send my vote';
+      say("Your vote didn't go through. Please try again in a moment.", true);
+    }
+  });
+})();
 </script>
 </body>
 </html>
