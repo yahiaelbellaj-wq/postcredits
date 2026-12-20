@@ -120,7 +120,7 @@ h2{font-size:clamp(40px,6.4vw,76px)}
 
 /* ---------- Ticket ---------- */
 .ticketwrap{display:flex;justify-content:center;margin-top:44px}
-.countdown{max-width:880px;margin:70px auto 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px dashed rgba(234,228,216,.35)}
+.countdown{max-width:880px;margin:70px auto 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px dashed rgba(234,228,216,.35)}
 .countdown .step{position:relative;padding:26px 18px 0 0}
 .countdown .step:before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--red)}
 .countdown .when{font-family:'Archivo';font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:34px;line-height:.95;color:var(--red)}
@@ -303,7 +303,7 @@ body.fx input, body.fx textarea, body.fx select{cursor:text}
 .ballot>div{overflow:hidden;min-height:0}
 .ballot-in{background:var(--paper);color:var(--ink);padding:26px 28px 28px;margin:36px 6px 8px 0}
 .ballot .bt{font-size:28px;line-height:1.15}.ballot .bt em{color:var(--red)}
-.brow{display:grid;grid-template-columns:1fr 1.4fr auto;gap:14px;margin-top:18px;align-items:stretch}
+.brow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;align-items:stretch}
 .ballot .note.bad{color:var(--red);font-weight:700}
 .voted{display:none;text-align:center;padding:64px 0 24px;outline:none}
 .voted .it{font-size:clamp(48px,8vw,92px);color:var(--red)}
@@ -311,6 +311,7 @@ body.fx input, body.fx textarea, body.fx select{cursor:text}
 .again{background:none;border:none;border-bottom:1px solid currentColor;color:inherit;font:inherit;font-size:15px;padding:4px 0;margin:18px 0 0 22px;cursor:pointer}
 /* arrivée par /vote : pas de fondu, les affiches sont là tout de suite */
 .static #vote .pick,.static #vote .label,.static #vote .lead,.static #vote .words .w>span{opacity:1;transform:none;transition:none}
+.brow .btn{grid-column:1/-1}.brow input.miss{border-color:var(--red)}#waitlist{position:absolute;top:0}
 .vdone #vf{display:none}.vdone .voted{display:block}
 @media (max-width:820px){
   .picks{grid-template-columns:1fr 1fr;gap:30px 18px}
@@ -343,7 +344,7 @@ fbq('init','2127868997936486');fbq('track','PageView');
 <div class="burn" id="burn"></div>
 <button class="sound" id="sound" aria-pressed="false"><i><b></b><b></b><b></b></i><span>Projector sound: off</span></button>
 
-<script>if (location.hash === '#vote') document.documentElement.classList.add('static');</script>
+<script>if (/^#(vote|waitlist)$/.test(location.hash)) document.documentElement.classList.add('static');</script>
 <!-- Décompte de projection -->
 <div id="leader" aria-hidden="true">
   <div class="ring"><div class="cross"></div><div class="sweep"></div><div class="num"><span>3</span><span>2</span><span>1</span></div></div>
@@ -375,11 +376,12 @@ fbq('init','2127868997936486');fbq('track','PageView');
 
 <!-- VOTE CYCLE 02 + TICKET -->
 <section class="dark" id="vote" data-reel>
+  <span id="waitlist"></span><!-- anciens liens #waitlist : le vote et la liste ne font plus qu'un -->
   <div class="beam"></div>
   <div class="wrap" style="position:relative">
     <div class="micro label" data-reveal>Cycle 02 · Loneliness in a big city</div>
     <h2 class="it words">four films. you choose.</h2>
-    <p class="lead" data-reveal>Tap the one you want to see at Screening No. 002. The date is still to be announced.</p>
+    <p class="lead" data-reveal>Pick one and leave your details. Your vote puts you on the list for Screening No. 002. The date is still to be announced.</p>
     <form id="vf" novalidate>
       <input type="hidden" name="form" value="vote">
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -401,16 +403,19 @@ fbq('init','2127868997936486');fbq('track','PageView');
         <div class="serif bt">Your vote: <em id="bfilm"></em></div>
         <div class="brow">
           <input type="text" name="first_name" id="vfirst" placeholder="First name" aria-label="First name" autocomplete="given-name">
+          <input type="text" name="last_name" id="vlast" placeholder="Last name" aria-label="Last name" autocomplete="family-name">
           <input type="email" name="email" id="vemail" placeholder="Email" aria-label="Email" autocomplete="email">
-          <button class="btn" type="submit" id="vbtn">Send my vote</button>
+          <input type="tel" name="phone" id="vphone" placeholder="WhatsApp number, +971" aria-label="WhatsApp number" autocomplete="tel">
+          <button class="btn" type="submit" id="vbtn">Vote and join the list</button>
         </div>
-        <p class="note" id="vnote" aria-live="polite">One vote per person. We only use your email to count it and to tell you the date.</p>
+        <p class="note" id="vnote" aria-live="polite">One vote per person. We only use your details to contact you about Post Credits. Never shared, never sold.</p>
       </div></div></div>
     </form>
     <div class="voted" id="voted" tabindex="-1">
-      <div class="it">your vote is in.</div>
-      <p class="type">You picked <span id="vfilm"></span>. We'll tell you the film and the date first.</p>
-      <p><a class="btn light" href="#waitlist">Join the list for No. 002</a> <button type="button" class="again" id="again">Change my vote</button></p>
+      <div class="it">you're in.</div>
+      <p class="type">You voted for <span id="vfilm"></span>, and you're on the list for Screening No. 002. <span id="vpos"></span></p>
+      <p class="type">We write to you first when the film and the date are announced.</p>
+      <p><button type="button" class="again" id="again">Change my vote</button></p>
     </div>
 
     <div class="ticketwrap">
@@ -418,10 +423,9 @@ fbq('init','2127868997936486');fbq('track','PageView');
         <div class="main">
           <div class="micro red">Screening No. 002</div>
           <h3 class="it" style="margin-top:12px">the next night.</h3>
-          <p style="margin-top:14px;max-width:440px">One film, voted by the club. Join the list and you hear first when spots open.</p>
+          <p style="margin-top:14px;max-width:440px">One film, voted by the club. Vote and you hear first when spots open.</p>
           <div class="facts">
             <div><span class="k">Film</span><span class="v">One of four, you vote</span></div>
-            <div><span class="k">Venue</span><span class="v">Secret until 48h before</span></div>
             <div><span class="k">Date</span><span class="v">To be announced</span></div>
             <div><span class="k">Spots</span><span class="v">Limited · confirmed by email</span></div>
           </div>
@@ -439,9 +443,8 @@ fbq('init','2127868997936486');fbq('track','PageView');
     <div class="micro label" style="max-width:880px;margin:80px auto 0" data-reveal>The countdown · Screening No. 002</div>
     <div class="countdown" data-reveal>
       <div class="step"><div class="when">26 Nov</div><div class="what">Screening No. 001. Thank you for staying.</div></div>
-      <div class="step"><div class="when">Now</div><div class="what">Vote for the film of Screening No. 002.</div></div>
+      <div class="step"><div class="when">Now</div><div class="what">Vote for the film and join the list, in one go.</div></div>
       <div class="step"><div class="when">Soon</div><div class="what">The film and the date are announced. The list hears first.</div></div>
-      <div class="step"><div class="when">48h before</div><div class="what">The venue is revealed to everyone confirmed.</div></div>
     </div>
   </div>
 </section>
@@ -502,89 +505,6 @@ fbq('init','2127868997936486');fbq('track','PageView');
       <figure class="ph" data-reveal style="--d:240ms"><img src="images/no001/5403.jpg" alt="Screening No. 001" loading="lazy"></figure>
       <figure class="ph" data-reveal style="--d:0ms"><img src="images/no001/5477.jpg" alt="Screening No. 001" loading="lazy"></figure>
       <figure class="ph" data-reveal style="--d:120ms"><img src="images/no001/5592.jpg" alt="Screening No. 001" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
-
-<!-- FORMULAIRE -->
-<section id="waitlist" data-reel>
-  <div class="wrap">
-    <div class="micro label" data-reveal>The waitlist <span class="reelnum">Reel 3</span></div>
-    <h2 class="it words">save your seat.</h2>
-    <p class="lead" data-reveal>Two minutes. Only the first four fields are required. The rest helps us build the club with you.</p>
-
-    <div id="formbox">
-    <div class="clap" id="clap">
-      <div class="stripes"></div>
-      <div class="c"><div class="k">Production</div><div class="v">Post Credits</div></div>
-      <div class="c"><div class="k">Scene</div><div class="v">001</div></div>
-      <div class="c"><div class="k">Take</div><div class="v">You</div></div>
-      <div class="c"><div class="k">Roll</div><div class="v">Dubai</div></div>
-    </div>
-    <form id="wl" novalidate>
-      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <div class="step">
-        <div class="step-h"><span class="serif">You</span><span class="micro" style="color:var(--grey)">1 / 3</span></div>
-        <div class="grid">
-          <div class="field"><label for="first">First name</label><input id="first" name="first_name" type="text" required autocomplete="given-name"></div>
-          <div class="field"><label for="last">Last name</label><input id="last" name="last_name" type="text" required autocomplete="family-name"></div>
-          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-          <div class="field"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+971"></div>
-          <div class="field full"><label for="source">How did you hear about us? <span class="opt">optional</span></label>
-            <select id="source" name="source"><option value="">Choose one</option><option>Instagram</option><option>A friend</option><option>WhatsApp</option><option>Other</option></select></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-h"><span class="serif">Your cinema</span><span class="micro" style="color:var(--grey)">2 / 3</span></div>
-        <div class="grid">
-          <div class="field full"><label>The films you love <span class="opt">optional, pick any</span></label>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="genres" value="Classics"><span>Classics</span></label>
-              <label class="chip"><input type="checkbox" name="genres" value="Arthouse"><span>Arthouse</span></label>
-              <label class="chip"><input type="checkbox" name="genres" value="Drama"><span>Drama</span></label>
-              <label class="chip"><input type="checkbox" name="genres" value="Romance"><span>Romance</span></label>
-              <label class="chip"><input type="checkbox" name="genres" value="Comedy"><span>Comedy</span></label>
-              <label class="chip"><input type="checkbox" name="genres" value="Thriller"><span>Thriller</span></label>
-              <label class="chip"><input type="checkbox" name="genres" value="Sci-fi"><span>Sci-fi</span></label>
-              <label class="chip"><input type="checkbox" name="genres" value="Documentary"><span>Documentary</span></label>
-              <label class="chip"><input type="checkbox" name="genres" value="Arab cinema"><span>Arab cinema</span></label>
-              <label class="chip"><input type="checkbox" name="genres" value="Animation"><span>Animation</span></label>
-            </div></div>
-          <div class="field full"><label>Your 3 favourite films <span class="opt">optional</span></label>
-            <div class="films"><input type="text" name="film_1" placeholder="1."><input type="text" name="film_2" placeholder="2."><input type="text" name="film_3" placeholder="3."></div></div>
-          <div class="field full"><label for="expect">What do you expect from a Post Credits night? <span class="opt">optional, one or two lines</span></label>
-            <textarea id="expect" name="expectations" rows="2"></textarea></div>
-          <div class="field full"><label for="dream">Describe your dream cinema night <span class="opt">optional</span></label>
-            <textarea id="dream" name="dream_experience" rows="2" placeholder="A big screen, a classic, a debate until 2am..."></textarea></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-h"><span class="serif">The night</span><span class="micro" style="color:var(--grey)">3 / 3</span></div>
-        <div class="facts" style="margin-top:8px">
-          <div><span class="k">Screening</span><span class="v">No. 002 · Cycle 02</span></div>
-          <div><span class="k">Film</span><span class="v">One of four, voted by the club</span></div>
-          <div><span class="k">Date</span><span class="v">To be announced</span></div>
-          <div><span class="k">Venue</span><span class="v">Secret until 48 hours before</span></div>
-        </div>
-        <p class="note">We write to you first when the date is announced and spots open.</p>
-      </div>
-
-      <div class="submit">
-        <p class="type" style="font-size:14px">Limited spots · first come, first told</p>
-        <button class="btn" type="submit" id="submitbtn">Join the list</button>
-      </div>
-      <p class="note" style="margin-top:16px">We only use your details to contact you about Post Credits. Never shared, never sold.</p>
-    </form>
-
-    <div class="thanks">
-      <div class="it" id="thx-title">you're on the list.</div>
-      <p class="type" id="thx-pos" style="font-size:20px;margin-top:18px"></p>
-      <p class="lead" style="margin:22px auto 0">You hear first when the date of Screening No. 002 is announced and spots open. The venue comes 48 hours before.</p>
-      <p style="margin-top:26px;display:none"><a class="btn" id="thx-book" href="https://postcreditsdxb.com/book?src=signup-page">Confirm your spot</a></p>
-      <p class="ruqaa" style="font-size:44px;margin-top:24px">بعد الشارة</p>
-    </div>
     </div>
   </div>
 </section>
@@ -698,57 +618,26 @@ soundBtn.addEventListener('click', () => {
   if (on) startProjector(); else if (proj) { proj.stop(); proj = null; }
 });
 
-/* 9. Ticket : détacher le talon emmène vers le formulaire */
+/* 9. Ticket : détacher le talon ramène au vote */
 const ticket = document.getElementById('ticket');
 document.getElementById('stub').addEventListener('click', () => {
   ticket.classList.add('torn'); if (ctx) clapSound();
-  setTimeout(() => document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' }), 650);
+  setTimeout(() => document.getElementById('vote').scrollIntoView({ behavior: 'smooth' }), 650);
 });
 
-/* 10. Formulaire : validation, envoi vers la Google Sheet, puis le clap claque */
+/* 10. Envoi vers la Google Sheet */
 const WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbym8J14sOWpyQeHZ2GkzKH9SOKIsvRldAFLOvb9rQ4LcAwZdKy1gsmH0ksoTgNFrw0NVg/exec';
-const clap = document.getElementById('clap');
-const form = document.getElementById('wl');
 // Keep the ad that brought the visitor (utm) for the whole visit, so the Sheet shows which ad converts.
 try {
   const q = new URLSearchParams(location.search);
   if (q.get('utm_source')) sessionStorage.setItem('pc_utm', [q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join('/'));
 } catch (err) {}
-form.addEventListener('submit', async function (e) {
-  e.preventDefault();
-  const req = ['first', 'last', 'email', 'phone'].map(id => document.getElementById(id));
-  const bad = req.filter(el => !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)));
-  req.forEach(el => el.style.borderBottomColor = bad.includes(el) ? 'var(--red)' : '');
-  if (bad.length) { bad[0].focus(); return; }
-  const btn = document.getElementById('submitbtn'); btn.disabled = true; btn.textContent = 'Rolling…';
-  const body = new URLSearchParams(new FormData(form));
-  try { const utm = sessionStorage.getItem('pc_utm'); if (utm) body.set('source', ((body.get('source') || '') + ' [' + utm + ']').trim()); } catch (err) {}
-  let res = null;
-  try {
-    const r = await fetch(WAITLIST_URL, { method: 'POST', body });
-    res = await r.json();
-  } catch (err) {
-    try { await fetch(WAITLIST_URL, { method: 'POST', body, mode: 'no-cors' }); res = { ok: true }; }
-    catch (err2) { btn.disabled = false; btn.textContent = 'Join the list'; alert('Something went wrong. Please try again, or DM us on Instagram @postcredits.dxb.'); return; }
-  }
-  try { const em = document.getElementById('email').value.trim(), fn = document.getElementById('first').value.trim(); document.getElementById('thx-book').href = 'https://postcreditsdxb.com/book?e=' + encodeURIComponent(em) + (fn.length > 1 ? '&n=' + encodeURIComponent(fn) : '') + '&src=signup-page'; } catch (err) {}
-  const pos = document.getElementById('thx-pos');
-  if (res && res.position) {
-    pos.textContent = `You're number ${res.position} on the list.`;
-    if (res.duplicate) pos.textContent = 'You were already on the list. ' + pos.textContent;
-  }
-  // Pixel Meta : une inscription = un Lead (pas pour un doublon). Aucune donnée personnelle envoyée.
-  if (window.fbq && !(res && res.duplicate)) fbq('track', 'Lead', { content_name: 'Screening No. 002 waitlist' });
-  clap.classList.add('open');
-  setTimeout(() => { clap.classList.remove('open'); clapSound(); }, 380);
-  setTimeout(() => { document.getElementById('formbox').classList.add('sent'); document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' }); }, 750);
-});
-/* 11. Vote Cycle 02 : on choisit une affiche, le bulletin s'ouvre, un vote par email (onglet « Votes Cycle 02 » de la Sheet) */
+/* 11. Vote Cycle 02 : on choisit une affiche, le bulletin s'ouvre, un seul envoi : le vote (onglet « Votes Cycle 02 ») et l'inscription à la liste (onglet « Waitlist ») */
 (() => {
   const sec = document.getElementById('vote'), vf = document.getElementById('vf'), picks = vf.querySelector('.picks'), note = document.getElementById('vnote'), btn = document.getElementById('vbtn');
   const NOTE = note.textContent;
   // Arrivée par /vote : on descend droit au vote, même si les images du haut chargent encore
-  if (location.hash === '#vote') { const jump = () => scrollTo({ top: sec.getBoundingClientRect().top + scrollY, behavior: 'instant' }); jump(); addEventListener('load', () => setTimeout(() => { if (scrollY < 80 || Math.abs(sec.getBoundingClientRect().top) < 400) jump(); }, 60), { once: true }); }
+  if (/^#(vote|waitlist)$/.test(location.hash)) { const jump = () => scrollTo({ top: sec.getBoundingClientRect().top + scrollY, behavior: 'instant' }); jump(); addEventListener('load', () => setTimeout(() => { if (scrollY < 80 || Math.abs(sec.getBoundingClientRect().top) < 400) jump(); }, 60), { once: true }); }
   const say = (m, bad) => { note.textContent = m; note.classList.toggle('bad', !!bad); };
   const pick = () => {
     const c = vf.querySelector('input[name=film]:checked'); if (!c) return;
@@ -764,28 +653,32 @@ form.addEventListener('submit', async function (e) {
     setTimeout(() => document.getElementById('ballot').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }), 520);
   });
   const done = film => { document.getElementById('vfilm').textContent = film; sec.classList.add('vdone'); };
-  try { const old = localStorage.getItem('pc_vote_c02'); if (old) done(old); } catch (err) {}
-  document.getElementById('again').addEventListener('click', () => { sec.classList.remove('vdone'); btn.disabled = false; btn.textContent = 'Send my vote'; });
+  try { const old = localStorage.getItem('pc_join_c02'); if (old) done(old); } catch (err) {}
+  document.getElementById('again').addEventListener('click', () => { sec.classList.remove('vdone'); btn.disabled = false; btn.textContent = 'Vote and join the list'; });
   vf.addEventListener('submit', async e => {
     e.preventDefault();
     if (btn.disabled) return;
-    const c = vf.querySelector('input[name=film]:checked'), fn = document.getElementById('vfirst'), em = document.getElementById('vemail');
+    const c = vf.querySelector('input[name=film]:checked'), $ = id => document.getElementById(id);
     if (!c) return;
-    if (!fn.value.trim()) { say('Add your first name to vote.', true); fn.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { say('Check your email address.', true); em.focus(); return; }
+    const all = ['vfirst', 'vlast', 'vemail', 'vphone'].map($);
+    const bad = all.filter(el => el.type === 'email' ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) : el.type === 'tel' ? el.value.replace(/\D/g, '').length < 7 : !el.value.trim());
+    all.forEach(el => el.classList.toggle('miss', bad.includes(el)));
+    if (bad.length) { say({ vfirst: 'Add your first name.', vlast: 'Add your last name.', vemail: 'Check your email address.', vphone: 'Check your WhatsApp number.' }[bad[0].id], true); bad[0].focus(); return; }
     btn.disabled = true; btn.textContent = 'Sending…'; say(NOTE);
     const body = new URLSearchParams(new FormData(vf));
     try { const utm = sessionStorage.getItem('pc_utm'); if (utm) body.set('source', utm); } catch (err) {}
     try {
       const j = await (await fetch(WAITLIST_URL, { method: 'POST', body })).json();
       if (!j.ok || !j.vote) throw new Error(j.error || 'error');
-      try { localStorage.setItem('pc_vote_c02', c.value); } catch (err) {}
-      if (window.fbq) fbq('trackCustom', 'FilmVote');
+      try { localStorage.setItem('pc_join_c02', c.value); } catch (err) {}
+      // Pixel Meta : une nouvelle inscription = un Lead (pas pour un doublon). Aucune donnée personnelle envoyée.
+      if (window.fbq) { fbq('trackCustom', 'FilmVote'); if (!j.duplicate) fbq('track', 'Lead', { content_name: 'Screening No. 002 waitlist' }); }
+      $('vpos').textContent = j.position ? `You're number ${j.position}.` : '';
       done(c.value);
       const v = document.getElementById('voted'); v.focus({ preventScroll: true }); v.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     } catch (err) {
-      btn.disabled = false; btn.textContent = 'Send my vote';
-      say("Your vote didn't go through. Please try again in a moment.", true);
+      btn.disabled = false; btn.textContent = 'Vote and join the list';
+      say("That didn't go through. Please try again in a moment, or DM us @postcredits.dxb.", true);
     }
   });
 })();
